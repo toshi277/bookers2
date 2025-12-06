@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Bookers2</title>
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    
+    <script src="https://kit.fontawesome.com/814ee3b13b.js" crossorigin="anonymous"></script>
+    <%= stylesheet_pack_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+    <%= javascript_pack_tag 'application', 'data-turbolinks-track': 'reload' %>
+  
+  </head>
+
+  <body>
+  <!-- ▼ ヘッダー ▼ -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        
+      <%= link_to "Bookers", root_path, class: "navbar-brand" %>
+
+        <button class="navbar-toggler" type="button" data-toggle="collapse"
+                data-target="#navbarNavDropdown" aria-controls="navbarNavDropdown"
+                aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNavDropdown">
+          <ul class="navbar-nav ml-auto">
+
+          <ul class="navbar-nav ml-auto">
+
+          <% if user_signed_in? %>
+
+            <!-- ログイン後メニュー -->
+        
+            <li class="nav-item">
+            <%= link_to user_path(current_user), class: "nav-link", style: "color: white;" do %>
+            <i class="fa-solid fa-house" style="color: white;"></i> Home
+            <% end %>
+            </li>
+
+            <li class="nav-item">
+            <%= link_to users_path, class: "nav-link", style: "color: white;" do %>
+            <i class="fa-solid fa-users" style="color: white;"></i> Users
+            <% end %>
+            </li>
+
+            <li class="nav-item">
+            <%= link_to books_path, class: "nav-link", style: "color: white;" do %>
+            <i class="fa-solid fa-book-open" style="color: white;"></i> Books
+            <% end %>
+            </li>
+
+        
+            <li class="nav-item">
+            <%= link_to destroy_user_session_path, method: :delete, class: "nav-link", style: "color: white;" do %>
+            <i class="fa-solid fa-right-from-bracket"></i> Log out
+            <% end %>
+            </li>
+        
+          <% else %>
+            <!-- ログイン前メニュー -->
+        
+            <li class="nav-item">
+            <%= link_to root_path, class: "nav-link", style: "color: white;" do %>
+            <i class="fa-solid fa-house" style="color: white;"></i> Home
+            <% end %>
+            </li>
+        
+            <li class="nav-item">
+              <%= link_to about_path, class: "nav-link", style: "color: white;" do %>                                              
+              <i class="fa-solid fa-link" style="color: white;"></i> About
+              <% end %>
+            </li>
+        
+            <li class="nav-item">
+              <%= link_to new_user_registration_path, class: "nav-link", style: "color: white;" do %>
+              <i class="fa-solid fa-user-plus" style="color: white;"></i> Sign up
+              <% end %>
+            </li>
+        
+            <li class="nav-item">
+              <%= link_to new_user_session_path, class: "nav-link", style: "color: white;" do %>
+              <i class="fa-solid fa-right-to-bracket" style="color: white;"></i> Log in
+              <% end %>
+            </li>
+        
+          <% end %>
+        </ul>
+        
+        </div>
+      </div>
+    </nav>
+  </header>
+  <!-- ▲ ヘッダーここまで ▲ -->
+   
+  <!-- ▼ メイン ▼ -->
+  <main class="py-4">
+    <div class="container">
+      <% if notice %>
+        <p class="notice"><%= notice %></p>
+      <% end %>
+      <% if alert %>
+        <p class="alert"><%= alert %></p>
+      <% end %>
+
+      <%= yield %>
+    </div>
+  </main>
+  <!-- ▲ メインここまで ▲ -->
+
+  <!-- ▼ フッター ▼ -->
+  <footer class="bg-light text-center py-3">
+    <div class="container">
+      <p>CopyRight Infratop.inc</p>
+    </div>
+  </footer>
+  <!-- ▲ フッターここまで ▲ -->
+</body>
+</html>
+
+
+

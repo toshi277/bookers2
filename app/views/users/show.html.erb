@@ -1,0 +1,77 @@
+<div class="container">
+  <div class="row">
+    
+    <!-- 左カラム：ユーザー情報 ＋ New book -->
+    <div class="col-md-3">
+      <h2>User info</h2>
+
+       <%= image_tag @user.get_profile_image(100,100) %>
+    
+
+      <table class="table">
+        <tbody>
+          <tr>
+            <th>name</th>
+            <td><%= @user.name %></td>
+          </tr>
+          <tr>
+            <th>introduction</th>
+            <td><%= @user.introduction %></td>
+          </tr>
+        </tbody>
+      </table>
+
+  
+      <div class="row mb-3">
+      <div class="col-md-12 text-center">
+        <%= link_to edit_user_path(@user), class: "btn btn-outline-secondary btn-block" do %>
+          <i class="fas fa-user-cog"></i>
+        <% end %>
+      </div>
+    </div>
+    
+      <!-- ★ ここに New book -->
+      <h3>New book</h3>
+
+      <%= form_with model: @book, url: books_path, local: true do |f| %>
+        <p>Title</p>
+        <%= f.text_field :title %>
+
+        <p>Opinion</p>
+        <%= f.text_area :body %>
+
+        <%= f.submit 'Create Book',
+                    class: "btn btn-success",
+                    data: { disable_with: "Create Book" } %>
+      <% end %>
+    </div>
+
+    <!-- 右カラム：Books 一覧だけ -->
+    <div class="col-md-8 offset-md-1">
+      <h2>Books</h2>
+    
+      <table class="table">
+      <thead>
+        <tr>
+          <th>Image</th>
+          <th>Title</th>
+          <th>Opinion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @user.books.each do |book| %>
+          <tr>
+            <td>
+              <%= link_to user_path(book.user) do %>
+                <%= image_tag book.user.get_profile_image(80, 80), alt: "" %>
+              <% end %>
+            </td>
+            <td><%= link_to book.title, book_path(book) %></td>
+            <td><%= book.body %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    
+
+

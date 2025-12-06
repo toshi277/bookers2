@@ -1,0 +1,90 @@
+<div class="row">
+
+  <!-- 左：User info（DWC Bookersと同じ形式） -->
+  <div class="col-md-3">
+
+    <h2>User info</h2>
+
+
+    <%= image_tag @user.get_profile_image(100,100) %>
+
+    <table class="table">
+      <tr>
+        <th>Name</th>
+        <td><%= @user.name %></td>
+      </tr>
+      <tr>
+        <th>Introduction</th>
+        <td><%= @user.introduction %></td>
+      </tr>
+    </table>
+
+    <div class="row mb-3">
+    <div class="col-md-12 text-center">
+      <%= link_to edit_user_path(@user), class: "btn btn-outline-secondary btn-block" do %>
+        <i class="fas fa-user-cog"></i>
+      <% end %>
+    </div>
+  </div>
+  
+  <h3>New book</h3>
+
+  <%= form_with model: @book_new, url: books_path, local: true do |f| %>
+    <p>Title</p>
+    <%= f.text_field :title %>
+  
+    <p>Opinion</p>
+    <%= f.text_area :body %>
+  
+    <%= f.submit 'Create Book',
+                class: "btn btn-success",
+                data: { disable_with: "Create Book" } %>
+  <% end %>
+  </div>
+  
+
+
+  <!-- 右：book の詳細 -->                                                                             
+  <div class="col-md-8 offset-md-1">
+
+    <h2>Book detail</h2>
+
+    <table class="table">
+      <tr>
+        <td>
+          <!-- user show へリンク -->
+          <%= link_to @user do %>
+          <%= image_tag @user.get_profile_image(80,80) %><br>
+            <%= @user.name %>
+          <% end %>
+        </td>
+
+        <td>
+          <%= @book.title %>
+        </td>
+
+        <td>
+          <%= @book.body %>
+        </td>
+
+        <td>
+          <!-- book edit へのリンク -->
+          <% if @book.user == current_user %>
+           <%= link_to "Edit",edit_book_path(@book) , class: "btn btn-sm btn-success" %>
+          <% end %>
+        </td>
+
+        <td>
+          <!-- book destroy へのリンク -->
+          <% if @book.user == current_user %>
+            <%= link_to "Destroy", book_path(@book), method: :delete,
+                  data: { confirm: "本当に削除しますか？" },
+                  class: "btn btn-sm btn-danger" %>
+          <% end %>
+        </td>
+      </tr>
+    </table>
+
+  </div>
+
+</div>

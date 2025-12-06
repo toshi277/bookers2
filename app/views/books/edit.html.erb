@@ -1,0 +1,25 @@
+<h2>Editing Book</h2>
+
+<div>
+  <% if @book.errors.any? %>
+    <h3><%= pluralize(@book.errors.count, "error") %> prohibited this book from being saved:</h3>
+    <ul>
+    <% @book.errors.full_messages.each do |message| %>
+      <li><%= message %></li>
+    <% end %>
+    </ul>
+  <% end %>
+</div>
+
+<%= form_with model: @book, local: true do |f| %>
+  <p>Title</p>
+  <%= f.text_field :title %>
+
+  <p>Body</p>
+  <%= f.text_area :body %>
+
+  <%= f.submit "Update Book" %>
+<% end %>
+
+<%= link_to "Show", @book %> |
+<%= link_to "Back", books_path %>
